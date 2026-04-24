@@ -1,0 +1,65 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #000000; /* fondo oscuro */
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+h3,
+p {
+    color: #2f7f2f;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.servicios {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+}
+
+/* TITULO */
+.servicios h1 {
+  text-align: center;
+  padding: 25px;
+  border-radius: 20px;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* TEXTO INTRO */
+.servicios > p {
+  text-align: center;
+  color: #7CFC00;
+  margin-bottom: 30px;
+}
+
+/* TARJETAS DE SERVICIO */
+.servicio {
+  background: rgba(115, 255, 35, 0.18);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+
+/* TITULO DE CADA SERVICIO */
+.servicio h3 {
+  margin: 0;
+  color: #2f7f2f;
+}
+
+/* TEXTO */
+.servicio p {
+  margin-top: 8px;
+  color: #7CFC00;
+}
+
+/* TEXTO FINAL */
+.final {
+  margin-top: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: #22c55e;
+}

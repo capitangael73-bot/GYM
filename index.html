@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="ff.jpg" alt="logo">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="producto.html">Productos</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contacto.html">Contactanos</a>
+        </nav>
+    </header>
+    <main class="content-container">
+  <!-- Sección de Bienvenida (Hero) -->
+  <section class="hero">
+    <h1>Bienvenido a nuestra plataforma de ropa para gym</h1>
+    <p>Explora las últimas noticias y servicios aquí.</p>
+  </section>
+
+  <section class="carousel-section">
+    <div class="carousel">
+      <button class="carousel-button prev" aria-label="Anterior">‹</button>
+      <div class="carousel-track-container">
+        <ul class="carousel-track">
+          <li class="carousel-slide current-slide">
+            <img src="carrucel1.jpg" alt="Imagen 1">
+          </li>
+          <li class="carousel-slide">
+            <img src="carrucel2.jpg" alt="Imagen 2">
+          </li>
+          <li class="carousel-slide">
+            <img src="carrucel3.jpg" alt="Imagen 3">
+          </li>
+          <li class="carousel-slide">
+            <img src="carrucel4.jpg" alt="Imagen 4">
+          </li>
+          <li class="carousel-slide">
+            <img src="carrucel5.jpg" alt="Imagen 5">
+          </li>
+        </ul>
+      </div>
+      <button class="carousel-button next" aria-label="Siguiente">›</button>
+    </div>
+    <div class="carousel-nav" aria-label="Controles del carrusel">
+      <button class="carousel-indicator current-slide" aria-label="Ir a la imagen 1"></button>
+      <button class="carousel-indicator" aria-label="Ir a la imagen 2"></button>
+      <button class="carousel-indicator" aria-label="Ir a la imagen 3"></button>
+      <button class="carousel-indicator" aria-label="Ir a la imagen 4"></button>
+      <button class="carousel-indicator" aria-label="Ir a la imagen 5"></button>
+    </div>
+  </section>
+
+  <!-- Sección de Artículos/Noticias Detalladas -->
+  <section class="articles">
+    <article>
+      <h2>Noticia 1</h2>
+      <p>Descripción breve de lo que está pasando...</p>
+    </article>
+    <article>
+      <h2>Noticia 2</h2>
+      <p>Otro evento importante que ocurrió hoy...</p>
+    </article>
+  </section>
+</main>
+<section class="image-gallery">
+  <div class="gallery-item">
+    <img src="ropa1.jpg" alt="Noticia 1">
+    <div class="image-info">
+      <h3>Evento Principal</h3>
+      <p>Descripción breve de la imagen.</p>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="ropa 2.jpg" alt="Noticia 2">
+    <div class="image-info">
+      <h3>Nuevos Lanzamientos</h3>
+      <p>Descubre lo último en tecnología.</p>
+    </div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="ropa3.jpg" alt="Noticia 3">
+    <div class="image-info">
+      <h3>Reporte Especial</h3>
+      <p>Análisis profundo del mes.</p>
+    </div>
+  </div>
+</section>
+<footer class="main-footer">
+  <p>2024 MiMarca - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const track = document.querySelector('.carousel-track');
+  const slides = Array.from(track.children);
+  const prevButton = document.querySelector('.carousel-button.prev');
+  const nextButton = document.querySelector('.carousel-button.next');
+  const nav = document.querySelector('.carousel-nav');
+  const indicators = Array.from(nav.children);
+  let currentIndex = 0;
+  const slideCount = slides.length;
+  let autoplayInterval = null;
+
+  const moveToSlide = (index) => {
+    if (index < 0) index = slideCount - 1;
+    if (index >= slideCount) index = 0;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    slides[currentIndex].classList.remove('current-slide');
+    indicators[currentIndex].classList.remove('current-slide');
+    slides[index].classList.add('current-slide');
+    indicators[index].classList.add('current-slide');
+    currentIndex = index;
+  };
+
+  const startAutoplay = () => {
+    stopAutoplay();
+    autoplayInterval = setInterval(() => moveToSlide(currentIndex + 1), 5000);
+  };
+
+  const stopAutoplay = () => {
+    if (autoplayInterval) {
+      clearInterval(autoplayInterval);
+      autoplayInterval = null;
+    }
+  };
+
+  nextButton.addEventListener('click', () => {
+    moveToSlide(currentIndex + 1);
+    startAutoplay();
+  });
+
+  prevButton.addEventListener('click', () => {
+    moveToSlide(currentIndex - 1);
+    startAutoplay();
+  });
+
+  nav.addEventListener('click', (event) => {
+    const targetIndex = indicators.indexOf(event.target);
+    if (targetIndex !== -1) {
+      moveToSlide(targetIndex);
+      startAutoplay();
+    }
+  });
+
+  window.addEventListener('load', () => {
+    startAutoplay();
+  });
+</script>
+</body>
+</html>
